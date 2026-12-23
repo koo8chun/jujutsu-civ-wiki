@@ -171,7 +171,7 @@ def page(
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/" aria-label="{escape(BRAND)}">
-      <span class="brand-mark" aria-hidden="true"></span>
+      <img class="brand-mark" src="/images/icon.png" width="36" height="36" alt="" />
       <span class="brand-name">{escape(BRAND_SHORT)}</span>
     </a>
     {desk}
@@ -210,6 +210,7 @@ def page(
 def home() -> str:
     body = f"""
 <section class="hero">
+  <img class="hero-media" src="/images/hero.png" width="768" height="432" alt="Jujutsu Civilization on Roblox — official game thumbnail" fetchpriority="high" />
   <div class="hero-copy">
     <div class="eyebrow">Roblox · Jujutsu Kaisen–inspired survival RPG</div>
     <h1>Jujutsu Civilization Codes</h1>
@@ -256,14 +257,23 @@ def home() -> str:
 </section>
 {ad("rect")}
 <section class="section">
+  <h2>In-game look</h2>
+  <div class="shot-strip">
+    <figure class="shot-frame"><img src="/images/shot-village.jpg" width="960" height="540" alt="Walled school village at night" loading="lazy" /><figcaption>School village &amp; walls</figcaption></figure>
+    <figure class="shot-frame"><img src="/images/shot-combat.jpg" width="960" height="540" alt="Cursed technique combat" loading="lazy" /><figcaption>Cursed technique combat</figcaption></figure>
+    <figure class="shot-frame"><img src="/images/shot-gather.jpg" width="960" height="540" alt="Gathering wood and ore" loading="lazy" /><figcaption>Gathering &amp; crafting</figcaption></figure>
+    <figure class="shot-frame"><img src="/images/shot-clan.jpg" width="960" height="540" alt="Clan life at the Town Hall" loading="lazy" /><figcaption>Clan life at Town Hall</figcaption></figure>
+  </div>
+</section>
+<section class="section">
   <h2>Explore the hub</h2>
   <div class="grid grid-3 hub-list">
-    <a class="card" href="/codes/"><h3>Codes</h3><p>Working Gene and Pick Reroll codes, redeem steps, and expired archive.</p><p class="meta">Codes</p></a>
-    <a class="card" href="/survival/"><h3>Survival</h3><p>Wood, stone, crafting loops, and the beginner route that keeps a school alive.</p><p class="meta">Survival</p></a>
-    <a class="card" href="/schools/"><h3>Schools</h3><p>Founding, Town Hall placement, jobs, walls, and village growth.</p><p class="meta">Schools</p></a>
-    <a class="card" href="/combat/"><h3>Combat</h3><p>Technique training, school fights, signature kits, and the live tier list.</p><p class="meta">Combat</p></a>
-    <a class="card" href="/life/"><h3>Life</h3><p>Clans, traits, growing up, families, and what happens after death.</p><p class="meta">Life</p></a>
-    <a class="card" href="/community/"><h3>Community</h3><p>Official Roblox page, group, and places to catch new codes first.</p><p class="meta">Community</p></a>
+    <a class="card card-media" href="/codes/"><img class="card-thumb" src="/images/icon.png" width="512" height="512" alt="" loading="lazy" /><div class="card-body"><h3>Codes</h3><p>Working Gene and Pick Reroll codes, redeem steps, and expired archive.</p><p class="meta">Codes</p></div></a>
+    <a class="card card-media" href="/survival/"><img class="card-thumb" src="/images/shot-gather.jpg" width="960" height="540" alt="" loading="lazy" /><div class="card-body"><h3>Survival</h3><p>Wood, stone, crafting loops, and the beginner route that keeps a school alive.</p><p class="meta">Survival</p></div></a>
+    <a class="card card-media" href="/schools/"><img class="card-thumb" src="/images/shot-village.jpg" width="960" height="540" alt="" loading="lazy" /><div class="card-body"><h3>Schools</h3><p>Founding, Town Hall placement, jobs, walls, and village growth.</p><p class="meta">Schools</p></div></a>
+    <a class="card card-media" href="/combat/"><img class="card-thumb" src="/images/shot-combat.jpg" width="960" height="540" alt="" loading="lazy" /><div class="card-body"><h3>Combat</h3><p>Technique training, school fights, signature kits, and the live tier list.</p><p class="meta">Combat</p></div></a>
+    <a class="card card-media" href="/life/"><img class="card-thumb" src="/images/shot-clan.jpg" width="960" height="540" alt="" loading="lazy" /><div class="card-body"><h3>Life</h3><p>Clans, traits, growing up, families, and what happens after death.</p><p class="meta">Life</p></div></a>
+    <a class="card card-media" href="/community/"><img class="card-thumb" src="/images/hero.png" width="768" height="432" alt="" loading="lazy" /><div class="card-body"><h3>Community</h3><p>Official Roblox page, group, and places to catch new codes first.</p><p class="meta">Community</p></div></a>
   </div>
 </section>
 <section class="section faq">
@@ -310,9 +320,14 @@ def home() -> str:
 
 def codes_page() -> str:
     body = f"""
-<p class="updated">Last updated: {UPDATED}</p>
-<h1>Jujutsu Civilization Codes</h1>
-<p class="lede">All working <strong>Jujutsu Civilization codes</strong> right now — Gene Reroll and Pick Reroll rewards, redeem steps, and an expired archive for the Roblox Jujutsu Kaisen–inspired survival RPG.</p>
+<section class="hero" style="min-height:240px">
+  <img class="hero-media" src="/images/hero.png" width="768" height="432" alt="Jujutsu Civilization Roblox thumbnail" />
+  <div class="hero-copy">
+    <p class="updated" style="color:var(--muted)">Last updated: {UPDATED}</p>
+    <h1>Jujutsu Civilization Codes</h1>
+    <p class="lede">All working <strong>Jujutsu Civilization codes</strong> right now — Gene Reroll and Pick Reroll rewards, redeem steps, and an expired archive.</p>
+  </div>
+</section>
 {ad()}
 <section class="section">
   <h2>Quick answer</h2>
@@ -364,14 +379,28 @@ def codes_page() -> str:
     )
 
 
+HUB_COVERS = {
+    "survival": "/images/shot-gather.jpg",
+    "schools": "/images/shot-village.jpg",
+    "combat": "/images/shot-combat.jpg",
+    "life": "/images/shot-clan.jpg",
+}
+
+
 def hub(slug: str, title: str, blurb: str, articles: list[tuple[str, str, str]], nav: str) -> str:
+    cover = HUB_COVERS.get(slug, "/images/hero.png")
     cards = "".join(
         f'<a class="card" href="{href}"><h3>{escape(t)}</h3><p>{escape(d)}</p><p class="meta">Guide</p></a>'
         for href, t, d in articles
     )
     body = f"""
-<h1>{escape(title)}</h1>
-<p class="lede">{escape(blurb)}</p>
+<section class="hero" style="min-height:240px">
+  <img class="hero-media" src="{cover}" width="960" height="540" alt="" />
+  <div class="hero-copy">
+    <h1>{escape(title)}</h1>
+    <p class="lede">{escape(blurb)}</p>
+  </div>
+</section>
 {ad()}
 <section class="section">
   <h2>Articles and guides</h2>
