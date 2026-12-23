@@ -212,7 +212,7 @@ def home() -> str:
 <section class="hero">
   <div class="hero-copy">
     <div class="eyebrow">Roblox · Jujutsu Kaisen–inspired survival RPG</div>
-    <h1>Jujutsu Civilization Codes &amp; Wiki Hub</h1>
+    <h1>Jujutsu Civilization Codes</h1>
     <p class="lede">Working <strong>Jujutsu Civilization codes</strong>, clan guides, tier lists, and first-life routes. Found a school, inherit a cursed technique, and keep the village standing when rivals hit the gate.</p>
     <div class="stats">
       <span class="chip">Codes updated {UPDATED}</span>
@@ -300,8 +300,8 @@ def home() -> str:
     )
     return page(
         path="/",
-        title="Jujutsu Civilization Codes (Dec 2026) — Wiki, Clans & Tier List",
-        description="Active Jujutsu Civilization codes for Roblox plus clan guides, tier list, and survival routes. Jujutsu Kaisen–inspired school building wiki.",
+        title="Jujutsu Civilization Codes",
+        description="Active Jujutsu Civilization codes for Roblox plus clan guides, tier list, and survival routes.",
         active_nav=None,
         body=body,
         json_ld=ld,
@@ -311,7 +311,7 @@ def home() -> str:
 def codes_page() -> str:
     body = f"""
 <p class="updated">Last updated: {UPDATED}</p>
-<h1>Jujutsu Civilization Codes (December 2026)</h1>
+<h1>Jujutsu Civilization Codes</h1>
 <p class="lede">All working <strong>Jujutsu Civilization codes</strong> right now — Gene Reroll and Pick Reroll rewards, redeem steps, and an expired archive for the Roblox Jujutsu Kaisen–inspired survival RPG.</p>
 {ad()}
 <section class="section">
@@ -356,8 +356,8 @@ def codes_page() -> str:
 """
     return page(
         path="/codes/",
-        title="Jujutsu Civilization Codes (December 2026) — All Working Rewards",
-        description="Active Jujutsu Civilization codes list with Gene and Pick Reroll rewards, how to redeem, and expired codes. Updated December 2026.",
+        title="Jujutsu Civilization Codes",
+        description="Active Jujutsu Civilization codes list with Gene and Pick Reroll rewards, how to redeem, and expired codes.",
         active_nav="/codes/",
         body=body,
         crumbs=[("/", "Home"), ("/codes/", "Codes")],
