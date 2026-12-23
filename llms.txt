@@ -1,0 +1,29 @@
+# Jujutsu Civ Hub
+
+> Unofficial Roblox fan hub for Jujutsu Civilization: working codes, survival routes, schools, combat tier list, and life-cycle guides.
+
+Jujutsu Civilization is a Roblox survival RPG with clan and cursed-technique systems. This site is not affiliated with Roblox or the game developers.
+
+## Core pages
+- [Home / Codes](https://jujutsucivilization.online/): Active Jujutsu Civilization codes
+- [Codes](https://jujutsucivilization.online/codes/): Gene and Pick Reroll codes with redeem steps
+- [Survival](https://jujutsucivilization.online/survival/): Wood, stone, crafting, beginner route
+- [Schools](https://jujutsucivilization.online/schools/): Town Hall, walls, jobs, village building
+- [Combat](https://jujutsucivilization.online/combat/): Techniques, school conflicts, tier list
+- [Life](https://jujutsucivilization.online/life/): Clans, traits, family, death and rebirth
+
+## Popular guides
+- [Beginner guide](https://jujutsucivilization.online/survival/jujutsu-civilization-beginner-guide/): First-life route
+- [Tier list](https://jujutsucivilization.online/combat/jujutsu-civilization-tier-list/): Techniques and clans
+- [How to start a school](https://jujutsucivilization.online/schools/jujutsu-civilization-how-to-start-a-school/)
+- [What happens when you die](https://jujutsucivilization.online/life/jujutsu-civilization-what-happens-when-you-die/)
+- [Traits & rerolls](https://jujutsucivilization.online/life/jujutsu-civilization-traits/)
+
+## Community
+- [Community links](https://jujutsucivilization.online/community/): Official Roblox group and game page
+- [Updates](https://jujutsucivilization.online/updates/): Code drops and timeline
+
+## Optional
+- [Sitemap](https://jujutsucivilization.online/sitemap.xml)
+- [About](https://jujutsucivilization.online/about/)
+- [Privacy](https://jujutsucivilization.online/privacy-policy/)
