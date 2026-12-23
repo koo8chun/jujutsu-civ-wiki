@@ -194,11 +194,13 @@ def page(
       <a href="/life/">Life</a>
       <a href="/community/">Community</a>
       <a href="/updates/">Updates</a>
-      <a href="/privacy-policy/">Privacy</a>
-      <a href="/terms-of-service/">Terms</a>
+      <a href="/about/">About</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/terms-of-service/">Terms of Service</a>
+      <a href="/copyright/">Copyright</a>
     </nav>
     <p class="disclaimer">{escape(BRAND)} is an unofficial fan resource for the Roblox experience Jujutsu Civilization. Not affiliated with Roblox Corporation or the game developers. Game details change; always verify codes and mechanics in-game.</p>
-    <p>© 2026 {escape(BRAND)}</p>
+    <p>© 2026 {escape(BRAND)}. See <a href="/copyright/">Copyright</a>.</p>
   </div>
 </footer>
 <script src="/assets/site.js" defer></script>
@@ -557,16 +559,71 @@ def legal(kind: str) -> str:
         body = f"""
 <h1>Privacy Policy</h1>
 <p>Last updated {UPDATED}</p>
-<p>{escape(BRAND)} is a static informational site. We do not require accounts. If advertising partners (such as Google AdSense) are enabled later, they may set cookies and collect usage data per their own policies. We do not knowingly collect personal information from children.</p>
-<p>Contact: use the domain admin email once the site is live.</p>
+<p>{escape(BRAND)} is a static informational site. We do not ask you to create an account and we do not run a member database.</p>
+<p>If advertising partners (for example Google AdSense) are enabled, those partners may use cookies or similar tech to show ads and measure traffic under their own policies. You can usually control ad cookies through your browser or the partner’s opt-out tools.</p>
+<p>Server or CDN logs may keep basic request data (IP, user agent, timestamps) for security and debugging. We do not knowingly collect personal information from children.</p>
+<p>Questions: contact the site operator via the email listed on the domain WHOIS / hosting account once the domain is live.</p>
 """
-        return page(path="/privacy-policy/", title="Privacy Policy", description="Privacy policy for the unofficial Jujutsu Civilization hub.", active_nav=None, body=body, crumbs=[("/", "Home"), ("/privacy-policy/", "Privacy")])
-    body = f"""
+        return page(
+            path="/privacy-policy/",
+            title="Privacy Policy",
+            description="Privacy Policy for Jujutsu Civ Hub — how this unofficial fan site handles cookies, ads, and logs.",
+            active_nav=None,
+            body=body,
+            crumbs=[("/", "Home"), ("/privacy-policy/", "Privacy Policy")],
+        )
+
+    if kind == "terms":
+        body = f"""
 <h1>Terms of Service</h1>
 <p>Last updated {UPDATED}</p>
-<p>{escape(BRAND)} is an unofficial fan site. Roblox and Jujutsu Civilization are property of their respective owners. Content is provided as-is without warranty; game systems and codes can change without notice. Do not use this site for unlawful activity.</p>
+<p>By using {escape(BRAND)}, you agree to these terms.</p>
+<p>This is an unofficial fan site about the Roblox experience Jujutsu Civilization. It is not affiliated with, endorsed by, or sponsored by Roblox Corporation or the game’s developers.</p>
+<p>Guides, code lists, and tier notes are provided as-is. Game systems change. Codes expire. Always confirm in-game before you rely on anything written here.</p>
+<p>Do not use the site for scams, phishing, account theft, or anything illegal. We may update these terms by posting a new version on this page.</p>
 """
-    return page(path="/terms-of-service/", title="Terms of Service", description="Terms of service for the unofficial Jujutsu Civilization hub.", active_nav=None, body=body, crumbs=[("/", "Home"), ("/terms-of-service/", "Terms")])
+        return page(
+            path="/terms-of-service/",
+            title="Terms of Service",
+            description="Terms of Service for Jujutsu Civ Hub, an unofficial Jujutsu Civilization fan site.",
+            active_nav=None,
+            body=body,
+            crumbs=[("/", "Home"), ("/terms-of-service/", "Terms of Service")],
+        )
+
+    if kind == "copyright":
+        body = f"""
+<h1>Copyright</h1>
+<p>Last updated {UPDATED}</p>
+<p><strong>Roblox</strong>, the Roblox logo, and related marks belong to Roblox Corporation. <strong>Jujutsu Civilization</strong> and its in-game assets belong to their respective developers and rights holders. <strong>Jujutsu Kaisen</strong> and related characters/names belong to their respective copyright owners. This site is not affiliated with any of them.</p>
+<p>Original text on {escape(BRAND)} (guides, layout copy, our own wording) is produced for this fan resource. Official game thumbnails or icons used for identification remain the property of their owners and are used here for reference only.</p>
+<p>If you believe something on this site infringes your copyright, email the site operator with the URL, a description of the work, and proof you own the rights. We will review and remove or replace material where appropriate.</p>
+"""
+        return page(
+            path="/copyright/",
+            title="Copyright",
+            description="Copyright and trademark notice for Jujutsu Civ Hub, including Roblox and game IP disclaimers.",
+            active_nav=None,
+            body=body,
+            crumbs=[("/", "Home"), ("/copyright/", "Copyright")],
+        )
+
+    # about
+    body = f"""
+<h1>About</h1>
+<p>{escape(BRAND)} is a small unofficial hub for the Roblox game Jujutsu Civilization — codes, clans, tier notes, and the early-game loops people usually mess up (wood, stone, walls).</p>
+<p>It is not an official wiki and not connected to the developers or Roblox. We keep pages short enough to update when codes change, and we link out to the official Roblox community when you need join/like requirements.</p>
+<p>If a guide is wrong after a patch, assume the game won. Fix in-game first, then check back here after the next update pass.</p>
+<p>Related: <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-of-service/">Terms of Service</a> · <a href="/copyright/">Copyright</a></p>
+"""
+    return page(
+        path="/about/",
+        title="About",
+        description="About Jujutsu Civ Hub — an unofficial fan site for Jujutsu Civilization on Roblox.",
+        active_nav=None,
+        body=body,
+        crumbs=[("/", "Home"), ("/about/", "About")],
+    )
 
 
 def write(path: str, html: str):
@@ -688,10 +745,14 @@ def main():
     urls.append("/community/")
     write("/updates/", updates_page())
     urls.append("/updates/")
+    write("/about/", legal("about"))
+    urls.append("/about/")
     write("/privacy-policy/", legal("privacy"))
     urls.append("/privacy-policy/")
     write("/terms-of-service/", legal("terms"))
     urls.append("/terms-of-service/")
+    write("/copyright/", legal("copyright"))
+    urls.append("/copyright/")
 
     (ROOT / "robots.txt").write_text(
         f"User-Agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n",
